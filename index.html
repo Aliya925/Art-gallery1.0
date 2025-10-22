@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ArtSphere — Single-File Gallery (Bootstrap)</title>
+  <!-- Bootstrap 5.3 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    :root{
+      --bg-grad: radial-gradient(1200px 600px at 10% -10%, rgba(111,66,193,.12), transparent 60%),
+                 radial-gradient(1200px 600px at 110% 10%, rgba(13,110,253,.12), transparent 60%);
+    }
+    body{ background: var(--bg-grad), #0f1220; color:#e9ecef; }
+    a{ text-decoration: none; }
+    .navbar, .offcanvas{ background: rgba(0,0,0,.6) backdrop-filter: blur(8px); }
+    .brand-glow{ text-shadow: 0 0 12px rgba(13,110,253,.6); }
+    .page{ display:none; opacity:0; transform: translateY(6px); }
+    .page.active{ display:block; animation: fadeIn .45s ease forwards; }
+    @keyframes fadeIn { to{ opacity:1; transform:none; } }
+    .card{ background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.15); }
+    .card img{ object-fit: cover; height: 220px; }
+    .hero{ position:relative; overflow:hidden; border-radius: 1rem; }
+    .hero::after{ content:""; position:absolute; inset:-40% -10%; background: radial-gradient(closest-side, rgba(255,255,255,.09), transparent 70%); transform: rotate(8deg); animation: float 14s ease-in-out infinite alternate; }
+    @keyframes float{ from{ transform: translateY(-10px) rotate(8deg);} to{ transform: translateY(10px) rotate(8deg);} }
+    .art-thumb{ width: 56px; height:56px; object-fit:cover; border-radius:.5rem; }
+    .badge-cat{ background: rgba(13,110,253,.25); border:1px solid rgba(13,110,253,.5); }
+    .form-control, .form-select{ background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.15); color:#f8f9fa; }
+    .form-control::placeholder{ color:#adb5bd; }
+    .btn-gradient{ background: linear-gradient(135deg,#6f42c1,#0d6efd); border:0; }
+    .btn-gradient:hover{ filter:brightness(1.05); }
+    footer{ color:#adb5bd; }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom border-light-subtle">
+    <div class="container">
+      <a class="navbar-brand fw-bold brand-glow text-white" href="#home">ArtSphere</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navDrawer" aria-controls="navDrawer" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="navDrawer">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title">Navigate</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a data-route class="nav-link text-white" href="#home">Home</a></li>
+            <li class="nav-item"><a data-route class="nav-link text-white" href="#display">Art Display</a></li>
+            <li class="nav-item"><a data-route class="nav-link text-white" href="#login">Login</a></li>
+            <li class="nav-item"><a data-route class="nav-link text-white" href="#signup">Sign Up</a></li>
+            <li class="nav-item"><a data-route class="nav-link text-white" href="#about">About</a></li>
+            <li class="nav-item"><a data-route class="nav-link text-white" href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5">
+
+    <!-- PAGE 1: HOME / GALLERY HOME PAGE -->
+    <section id="home" class="page active">
+      <div class="hero p-4 p-md-5 mb-4 border rounded-4">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <h1 class="display-5 fw-bold">Welcome to ArtSphere</h1>
+            <p class="lead">A curated single-file gallery built with <span class="badge rounded-pill text-bg-primary">Bootstrap 5</span>. Browse classics, discover details, and jump between pages with smooth transitions — all without leaving this file.</p>
+            <div class="d-flex gap-2">
+              <a data-route href="#display" class="btn btn-gradient btn-lg">Explore Art</a>
+              <a data-route href="#signup" class="btn btn-outline-light btn-lg">Join Free</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner rounded-4 shadow-lg">
+                <div class="carousel-item active">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg" class="d-block w-100" alt="Mona Lisa" />
+                </div>
+                <div class="carousel-item">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" class="d-block w-100" alt="Starry Night" />
+                </div>
+                <div class="carousel-item">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Hokusai_great_wave_off_kanagawa.jpg" class="d-block w-100" alt="Great Wave" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Hokusai_great_wave_off_kanagawa.jpg" class="card-img-top" alt="The Great Wave" />
+            <div class="card-body">
+              <span class="badge rounded-pill badge-cat">Ukiyo‑e</span>
+              <h5 class="card-title mt-2">The Great Wave off Kanagawa</h5>
+              <p class="card-text">Katsushika Hokusai’s iconic woodblock print capturing the power of the sea and Mount Fuji.</p>
+              <a data-route href="#art-wave" class="btn btn-outline-primary">View Piece</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" class="card-img-top" alt="Starry Night" />
+            <div class="card-body">
+              <span class="badge rounded-pill badge-cat">Post‑Impressionism</span>
+              <h5 class="card-title mt-2">The Starry Night</h5>
+              <p class="card-text">Vincent van Gogh’s swirling night sky over Saint‑Rémy, painted with bold, emotive strokes.</p>
+              <a data-route href="#art-starry" class="btn btn-outline-primary">View Piece</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg" class="card-img-top" alt="Mona Lisa" />
+            <div class="card-body">
+              <span class="badge rounded-pill badge-cat">Renaissance</span>
+              <h5 class="card-title mt-2">Mona Lisa</h5>
+              <p class="card-text">Leonardo da Vinci’s enigmatic portrait famed for its subtle smile and sfumato technique.</p>
+              <a data-route href="#art-mona" class="btn btn-outline-primary">View Piece</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: ART DISPLAY PAGE (LIST) -->
+    <section id="display" class="page">
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+        <h2 class="m-0">Art Display</h2>
+        <div class="input-group w-auto">
+          <span class="input-group-text">Search</span>
+          <input id="searchInput" class="form-control" placeholder="Title or artist…" />
+        </div>
+      </div>
+
+      <div class="row g-4" id="artGrid">
+        <!-- Cards injected from template below -->
+      </div>
+    </section>
+
+    <!-- PAGE 3: LOGIN PAGE -->
+    <section id="login" class="page">
+      <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+          <div class="card shadow-sm p-3 p-md-4">
+            <h3 class="mb-3">Login</h3>
+            <form id="loginForm">
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" placeholder="you@example.com" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" class="form-control" placeholder="••••••••" required>
+              </div>
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-gradient">Sign in</button>
+                <a data-route href="#signup" class="btn btn-outline-light">Create an account</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: SIGNUP PAGE -->
+    <section id="signup" class="page">
+      <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+          <div class="card shadow-sm p-3 p-md-4">
+            <h3 class="mb-3">Sign Up</h3>
+            <form id="signupForm">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">First name</label>
+                  <input class="form-control" placeholder="Aliya" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Last name</label>
+                  <input class="form-control" placeholder="K." required>
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control" placeholder="you@example.com" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Password</label>
+                  <input type="password" class="form-control" placeholder="Create a password" required>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Confirm password</label>
+                  <input type="password" class="form-control" placeholder="Repeat password" required>
+                </div>
+              </div>
+              <div class="d-grid gap-2 mt-3">
+                <button type="submit" class="btn btn-gradient">Create Account</button>
+                <a data-route href="#login" class="btn btn-outline-light">I already have an account</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5–9: INDIVIDUAL ART PAGES (5 PIECES) -->
+
+    <!-- MONA LISA -->
+    <section id="art-mona" class="page">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-6">
+          <img class="w-100 rounded-4 shadow" src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg" alt="Mona Lisa" />
+        </div>
+        <div class="col-lg-6">
+          <span class="badge rounded-pill badge-cat">Renaissance</span>
+          <h2 class="mt-2">Mona Lisa</h2>
+          <p class="mb-1"><strong>Artist:</strong> Leonardo da Vinci</p>
+          <p class="mb-3"><strong>Year:</strong> c. 1503–1506</p>
+          <p>Perhaps the most famous portrait in the world, celebrated for its enigmatic expression and the sfumato technique that softens transitions between colors and tones.</p>
+          <div class="mt-4">
+            <h5 class="mb-3">Similar pieces</h5>
+            <div class="d-flex gap-3 flex-wrap">
+              <a data-route href="#art-girl" class="d-flex align-items-center gap-2">
+                <img class="art-thumb" src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Meisje_met_de_parel.jpg" alt="Girl with a Pearl Earring" />
+                <div>
+                  <div class="fw-semibold">Girl with a Pearl Earring</div>
+                  <small>Johannes Vermeer · Portrait</small>
+                </div>
+              </a>
+              <a data-route href="#art-starry" class="d-flex align-items-center gap-2">
+                <img class="art-thumb" src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="Starry Night" />
+                <div>
+                  <div class="fw-semibold">The Starry Night</div>
+                  <small>Van Gogh · Iconic</small>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="mt-4">
+            <a data-route href="#display" class="btn btn-outline-primary">Back to Art Display</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STARRY NIGHT -->
+    <section id="art-starry" class="page">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-6">
+          <img class="w-100 rounded-4 shadow" src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="The Starry Night" />
+        </div>
+        <div class="col-lg-6">
+          <span class="badge rounded-pill badge-cat">Post‑Impressionism</span>
+          <h2 class="mt-2">The Starry Night</h2>
+          <p class="mb-1"><strong>Artist:</strong> Vincent van Gogh</p>
+          <p class="mb-3"><strong>Year:</strong> 1889</p>
+          <p>Painted from memory in an asylum at Saint‑Rémy, this masterpiece uses expressive color and rhythm to portray a cosmic, emotional night sky.</p>
+          <div class="mt-4">
+            <h5 class="mb-3">Similar pieces</h5>
+            <div class="d-flex gap-3 flex-wrap">
+              <a data-route href="#art-persistence" class="d-flex align-items-center gap-2">
+                <img class="art-thumb" src="https://upload.wikimedia.org/wikipedia/en/d/dd/The_Persistence_of_Memory.jpg" alt="Persistence of Memory" />
+                <div>
+                  <div class="fw-semibold">The Persistence of Memory</div>
+                  <small>Dalí · Modern Icon</small>
+                </div>
+              </a>
+              <a data-route href="#art-mona" class="d-flex align-items-center gap-2">
+                <img class="art-thumb" src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg" alt="Mona Lisa" />
+                <div>
+                  <div class="fw-semibold">Mona Lisa</div>
+                  <small>Da Vinci · Masterwork</small>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="mt-4">
+            <a data-route href="#display" class="btn btn-outline-primary">Back to Art Display</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSISTENCE OF MEMORY -->
+    <section id="art-persistence" class="page">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-6">
+          <img class="w-100 rounded-4 shadow" src="https://upload.wikimedia.org/wikipedia/en/d/dd/The_Persistence_of_Memory.jpg" alt="The Persistence of Memory" />
+        </div>
+        <div class="col-lg-6">
+          <span class="badge rounded-pill badge-cat">Surrealism</span>
+          <h2 class="mt-2">The Persistence of Memory</h2>
+          <p class="mb-1"><strong>Artist:</strong> Salvador Dalí</p>
+          <p class="mb-3"><strong>Year:</strong> 1931</p>
+          <p>Melting clocks drape over a barren landscape, warping our sense of time and reality in one of Surrealism’s most recognizable images.</p>
+          <div class="mt-4">
+            <h5 class="mb-3">Similar pieces</h5>
+            <div class="d-flex gap-3 flex-wrap">
+              <a data-route href="#art-starry" class="d-flex align-items-center gap-2">
+                <img class="art-thumb" src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="Starry Night" />
+                <div>
+                  <div class="fw-semibold">The Starry Night</div>
+                  <small>Van Gogh · Iconic</small>
+                </div>
+              </a>
+              <a data-route href="#art-girl" class="d-flex align-items-center gap-2">
+                <img class="art-thumb" src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Meisje_met_de_parel.jpg" alt="Girl with a Pearl Earring" />
+                <div>
+                  <div class="fw-semibold">Girl with a Pearl Earring</div>
+                  <small>Vermeer · Portrait</small>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="mt-4">
+            <a data-route href="#display" class="btn btn-outline-primary">Back to Art Display</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIRL WITH A PEARL EARRING -->
+    <section id="art-girl" class="page">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-6">
+          <img class="w-100 rounded-4 shadow" src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Meisje_met_de_parel.jpg" alt="Girl with a Pearl Earring" />
+        </div>
+        <div class="col-lg-6">
+          <span class="badge rounded-pill badge-cat">Dutch Golden Age</span>
+          <h2 class="mt-2">Girl with a Pearl Earring</h2>
+          <p class="mb-1"><strong>Artist:</strong> Johannes Vermeer</p>
+          <p class="mb-3"><strong>Year:</strong> c. 1665</p>
+          <p>Often called the “Mona Lisa of the North,” this tronie captures a fleeting expression with luminous light and masterful color.</p>
+          <div class="mt-4">
+            <h5 class="mb-3">Similar pieces</h5>
+            <div class="d-flex gap-3 flex-wrap">
+              <a data-route href="#art-mona" class="d-flex align-items-center gap-2">
+                <img class="art-thumb" src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg" alt="Mona Lisa" />
+                <div>
+                  <div class="fw-semibold">Mona Lisa</div>
+                  <small>Da Vinci · Portrait</small>
+                </div>
+              </a>
+              <a data-route href="#art-starry" class="d-flex align-items-center gap-2">
+                <img class="art-thumb" src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="Starry Night" />
+                <div>
+                  <div class="fw-semibold">The Starry Night</div>
+                  <small>Van Gogh · Iconic</small>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="mt-4">
+            <a data-route href="#display" class="btn btn-outline-primary">Back to Art Display</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GREAT WAVE -->
+    <section id="art-wave" class="page">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-6">
+          <img class="w-100 rounded-4 shadow" src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Hokusai_great_wave_off_kanagawa.jpg" alt="The Great Wave off Kanagawa" />
+        </div>
+        <div class="col-lg-6">
+          <span class="badge rounded-pill badge-cat">Ukiyo‑e</span>
+          <h2 class="mt-2">The Great Wave off Kanagawa</h2>
+          <p class="mb-1"><strong>Artist:</strong> Katsushika Hokusai</p>
+          <p class="mb-3"><strong>Year:</strong> c. 1831</p>
+          <p>From the series <em>Thirty‑six Views of Mount Fuji</em>, this woodblock print contrasts tumultuous waves with the serene, distant mountain.</p>
+          <div class="mt-4">
+            <h5 class="mb-3">Similar pieces</h5>
+            <div class="d-flex gap-3 flex-wrap">
+              <a data-route href="#art-starry" class="d-flex align-items-center gap-2">
+                <img class="art-thumb" src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" alt="Starry Night" />
+                <div>
+                  <div class="fw-semibold">The Starry Night</div>
+                  <small>Van Gogh · Night sky</small>
+                </div>
+              </a>
+              <a data-route href="#art-persistence" class="d-flex align-items-center gap-2">
+                <img class="art-thumb" src="https://upload.wikimedia.org/wikipedia/en/d/dd/The_Persistence_of_Memory.jpg" alt="Persistence of Memory" />
+                <div>
+                  <div class="fw-semibold">The Persistence of Memory</div>
+                  <small>Dalí · Surreal</small>
+                </div>
+              </a>
+            </div>
+          </div>
+          <div class="mt-4">
+            <a data-route href="#display" class="btn btn-outline-primary">Back to Art Display</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 10: ABOUT -->
+    <section id="about" class="page">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <h2>About ArtSphere</h2>
+          <p>This is a demo single‑file project showcasing a 9–10 page gallery built with HTML/CSS and Bootstrap. The pages are virtual — routed via hash navigation with smooth transitions — so it behaves like a small app while remaining only one HTML file.</p>
+          <ul>
+            <li>Pages included: Home, Art Display, Login, Sign Up, 5 Art pages, About, Contact.</li>
+            <li>Bonus features: animations, search/filter, responsive layout, toasts.</li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <div class="card p-3">
+            <h5 class="mb-2">Tech Stack</h5>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge rounded-pill text-bg-primary">Bootstrap 5</span>
+              <span class="badge rounded-pill text-bg-secondary">HTML</span>
+              <span class="badge rounded-pill text-bg-info">Tiny JS Router</span>
+              <span class="badge rounded-pill text-bg-light text-dark">Single File</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 11: CONTACT -->
+    <section id="contact" class="page">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card p-4">
+            <h2>Contact</h2>
+            <p>Have feedback about the gallery? Drop us a message below (no validation required at this stage).</p>
+            <form id="contactForm" class="mt-3">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Name</label>
+                  <input class="form-control" placeholder="Your name">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control" placeholder="you@example.com">
+                </div>
+                <div class="col-12">
+                  <label class="form-label">Message</label>
+                  <textarea class="form-control" rows="4" placeholder="Your message…"></textarea>
+                </div>
+              </div>
+              <div class="d-grid d-sm-flex gap-2 mt-3">
+                <button class="btn btn-gradient" type="submit">Send Message</button>
+                <a data-route href="#home" class="btn btn-outline-light">Back to Home</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOAST (reused for forms) -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+      <div id="actionToast" class="toast text-bg-success" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+          <strong class="me-auto">ArtSphere</strong>
+          <small>now</small>
+          <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body">Action completed successfully.</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="container py-4 border-top border-light-subtle">
+    <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2">
+      <span>© <span id="year"></span> ArtSphere — Single‑file Bootstrap gallery</span>
+      <div class="d-flex gap-2">
+        <a data-route href="#about" class="link-light">About</a>
+        <a data-route href="#contact" class="link-light">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Templates & Data -->
+  <template id="artCardTemplate">
+    <div class="col-sm-6 col-lg-4">
+      <div class="card h-100">
+        <img class="card-img-top" alt="" />
+        <div class="card-body d-flex flex-column">
+          <span class="badge rounded-pill badge-cat mb-2"></span>
+          <h5 class="card-title"></h5>
+          <p class="card-text flex-grow-1"></p>
+          <a data-route class="btn btn-outline-primary mt-2 align-self-start">View</a>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script>
+    // Basic client-side router using hash (#page)
+    const pages = Array.from(document.querySelectorAll('.page'));
+    function showPage(id){
+      pages.forEach(p=>p.classList.remove('active'));
+      const el = document.getElementById(id) || document.getElementById('home');
+      el.classList.add('active');
+      // Scroll to top for better UX
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Close offcanvas if open
+      const oc = bootstrap.Offcanvas.getInstance('#navDrawer');
+      if(oc) oc.hide();
+    }
+    function parseHash(){
+      const id = (location.hash || '#home').replace('#','');
+      showPage(id);
+    }
+    window.addEventListener('hashchange', parseHash);
+
+    // Data for Art Display page
+    const ART = [
+      {
+        id: 'art-mona',
+        title: 'Mona Lisa',
+        artist: 'Leonardo da Vinci',
+        year: 'c. 1503–1506',
+        category: 'Renaissance',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg',
+        blurb: 'The world\'s most famous portrait, enigmatic and subtle.'
+      },
+      {
+        id: 'art-starry',
+        title: 'The Starry Night',
+        artist: 'Vincent van Gogh',
+        year: '1889',
+        category: 'Post‑Impressionism',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg',
+        blurb: 'An expressive, swirling night sky over Saint‑Rémy.'
+      },
+      {
+        id: 'art-persistence',
+        title: 'The Persistence of Memory',
+        artist: 'Salvador Dalí',
+        year: '1931',
+        category: 'Surrealism',
+        img: 'https://upload.wikimedia.org/wikipedia/en/d/dd/The_Persistence_of_Memory.jpg',
+        blurb: 'Melting clocks and dream logic define this classic of Surrealism.'
+      },
+      {
+        id: 'art-girl',
+        title: 'Girl with a Pearl Earring',
+        artist: 'Johannes Vermeer',
+        year: 'c. 1665',
+        category: 'Dutch Golden Age',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/d/d7/Meisje_met_de_parel.jpg',
+        blurb: 'A luminous, intimate portrait sometimes called the “Mona Lisa of the North.”'
+      },
+      {
+        id: 'art-wave',
+        title: 'The Great Wave off Kanagawa',
+        artist: 'Katsushika Hokusai',
+        year: 'c. 1831',
+        category: 'Ukiyo‑e',
+        img: 'https://upload.wikimedia.org/wikipedia/commons/0/0a/Hokusai_great_wave_off_kanagawa.jpg',
+        blurb: 'Iconic woodblock print contrasting roaring waves with Mount Fuji.'
+      }
+    ];
+
+    // Render Art Display grid
+    const artGrid = document.getElementById('artGrid');
+    const cardTpl = document.getElementById('artCardTemplate');
+    function renderGrid(list){
+      artGrid.innerHTML = '';
+      list.forEach(item => {
+        const node = cardTpl.content.cloneNode(true);
+        const img = node.querySelector('img');
+        const cat = node.querySelector('.badge');
+        const title = node.querySelector('.card-title');
+        const text = node.querySelector('.card-text');
+        const btn = node.querySelector('a');
+        img.src = item.img; img.alt = item.title;
+        cat.textContent = item.category;
+        title.textContent = item.title;
+        text.textContent = `${item.artist} · ${item.year}\n${item.blurb}`;
+        btn.href = `#${item.id}`;
+        btn.textContent = 'View Piece';
+        artGrid.appendChild(node);
+      });
+    }
+
+    // Search filter
+    const searchInput = document.getElementById('searchInput');
+    searchInput?.addEventListener('input', (e)=>{
+      const q = e.target.value.toLowerCase().trim();
+      const filtered = ART.filter(a => `${a.title} ${a.artist} ${a.category}`.toLowerCase().includes(q));
+      renderGrid(filtered);
+    });
+
+    // Toast helper
+    const toastEl = document.getElementById('actionToast');
+    const toast = toastEl ? new bootstrap.Toast(toastEl) : null;
+    function showToast(msg, ok=true){
+      if(!toastEl) return;
+      toastEl.classList.toggle('text-bg-danger', !ok);
+      toastEl.classList.toggle('text-bg-success', ok);
+      toastEl.querySelector('.toast-body').textContent = msg;
+      toast.show();
+    }
+
+    // Fake form submits (no validation needed per brief)
+    document.getElementById('loginForm')?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      showToast('Logged in (demo) — enjoy the gallery!');
+      location.hash = '#display';
+    });
+    document.getElementById('signupForm')?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      showToast('Account created (demo). Welcome to ArtSphere!');
+      location.hash = '#display';
+    });
+    document.getElementById('contactForm')?.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      showToast('Message sent (demo). We\'ll get back to you soon!');
+      location.hash = '#home';
+    });
+
+    // Initialize
+    renderGrid(ART);
+    parseHash();
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
